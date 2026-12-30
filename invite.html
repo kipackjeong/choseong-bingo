@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2B134">
+<title>초대 · Invite — 초성 빙고 (Choseong Bingo)</title>
+<meta name="description" content="초성 빙고 방에 초대받았어요. 앱에서 열어 바로 들어오세요. You're invited to a Choseong Bingo room: open it in the app to join.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="초성 빙고 (Choseong Bingo)">
+<meta property="og:title" content="초성 빙고에 초대받았어요 · You're invited to Choseong Bingo">
+<meta property="og:description" content="눌러서 방에 들어오세요. Tap to join the room.">
+<meta property="og:image" content="https://kipackjeong.github.io/choseong-bingo/assets/app-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+[hidden]{display:none!important}
+.invite{max-width:460px;margin:0 auto}
+.invite-card{background:var(--paper);border:2px solid var(--navy);border-radius:14px;box-shadow:4px 4px 0 var(--navy);padding:22px 20px 20px;margin:0 0 24px;text-align:center}
+.invite-label{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.invite-code{margin:.1em 0 .3em;padding-left:.14em;font:800 clamp(2.2rem,12vw,3.2rem)/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;-webkit-user-select:all;user-select:all}
+.invite-missing{margin:.8em 0 0;text-align:left}
+.invite-status{margin:.5em 0 0;font-size:.9rem;color:var(--ink-2)}
+.invite-status:empty{display:none}
+.invite-actions{display:grid;gap:16px}
+.invite-actions p,.invite-actions .note{margin:0}
+.btn{display:block;width:100%;min-height:54px;padding:13px 18px;border:2px solid var(--navy);border-radius:14px;box-shadow:4px 4px 0 var(--navy);font:inherit;font-weight:800;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.btn-open{background:var(--red);color:#fff}
+.btn-store{background:var(--navy);color:#FFF7E8;box-shadow:4px 4px 0 var(--amber)}
+.btn-copy{display:inline-block;width:auto;min-height:44px;padding:8px 18px;background:var(--note);color:var(--ink);box-shadow:none}
+.btn-sub{display:block;font-size:.85rem;font-weight:600;opacity:.9}
+.invite-help{font-size:.92rem;color:var(--ink-2)}
+.invite-steps{margin-top:28px!important}
+.btn-store:active{box-shadow:2px 2px 0 var(--amber)}
+@media (prefers-color-scheme: dark){.invite-card,.btn{border-color:var(--line);box-shadow:4px 4px 0 #0B1020}.btn:active{box-shadow:2px 2px 0 #0B1020}.btn-copy{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기 · Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/favicon-32.png" width="32" height="32" alt=""><span>초성 빙고</span></a>
+    <nav class="top-nav" aria-label="사이트 메뉴 · Site"><a href="support.html">지원 · Support</a><a href="privacy.html">개인정보 · Privacy</a><a href="terms.html">약관 · Terms</a><a href="delete-account.html">계정 삭제 · Delete account</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">초대 · Invite</p>
+      <h1>초성 빙고에 초대받았어요</h1>
+      <p class="h1-sub" lang="en">You're invited to play Choseong Bingo</p>
+    </div>
+  </section>
+  <div class="wrap doc">
+    <div class="invite">
+
+      <section class="invite-card" aria-labelledby="code-label">
+        <p class="invite-label" id="code-label">룸 코드 · <span lang="en">Room code</span></p>
+        <p class="invite-code" id="room-code" hidden></p>
+        <p class="invite-missing" id="no-code">이 링크에서 룸 코드를 읽지 못했어요. 초대한 친구에게 코드를 다시 물어봐 주세요.<br><span lang="en">We couldn't read a room code from this link. Ask the friend who invited you for the code.</span></p>
+        <button type="button" class="btn btn-copy" id="copy-code" hidden>코드 복사 · <span lang="en">Copy code</span></button>
+        <p class="invite-status" id="copy-status" role="status"></p>
+      </section>
+
+      <div class="invite-actions">
+        <a class="btn btn-open" id="open-app" hidden>앱에서 열기 <span class="btn-sub" lang="en">Open in the app</span></a>
+        <p class="invite-help" id="open-help" role="status" hidden>앱이 열리지 않았다면 아래에서 앱을 먼저 받아 주세요.<br><span lang="en">If the app didn't open, get it below first.</span></p>
+        <div class="note" id="android-note" hidden><p><strong>Android 버전은 준비 중이에요.</strong> 지금은 iPhone과 iPad에서 함께할 수 있어요.<br><span lang="en"><strong>The Android version is coming soon.</strong> For now you can play on iPhone and iPad.</span></p></div>
+        <a class="btn btn-store" id="app-store" href="https://apps.apple.com/app/id6754191892">App Store에서 받기 <span class="btn-sub" lang="en">Get it on the App Store</span></a>
+        <p class="invite-help" id="phone-hint" hidden>iPhone이나 iPad에서 이 링크를 열면 방에 바로 들어갈 수 있어요.<br><span lang="en">Open this link on an iPhone or iPad to go straight into the room.</span></p>
+      </div>
+
+      <ol class="invite-steps" id="steps" hidden>
+        <li>앱이 있으면 <strong>앱에서 열기</strong>를 누르면 방에 바로 들어가요.<br><span lang="en">Have the app? Tap <strong>Open in the app</strong> to go straight into the room.</span></li>
+        <li>앱이 없으면 App Store에서 받은 뒤 이 페이지로 돌아와 <strong>앱에서 열기</strong>를 눌러 주세요.<br><span lang="en">No app yet? Get it on the App Store, then come back to this page and tap <strong>Open in the app</strong>.</span></li>
+        <li>앱 홈의 <strong>코드로 참가</strong>에 룸 코드를 입력해도 돼요.<br><span lang="en">You can also type the room code under <strong>Join by code</strong> on the app's home screen.</span></li>
+      </ol>
+
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-links"><a href="index.html">홈 · Home</a> · <a href="support.html">지원 · Support</a> · <a href="privacy.html">개인정보 · Privacy</a> · <a href="terms.html">약관 · Terms</a> · <a href="delete-account.html">계정 삭제 · Delete account</a></p>
+    <p class="foot-note">© 2026 DevitAll LLC · <a href="mailto:kipackjeong@devitall.co">kipackjeong@devitall.co</a></p>
+  </div>
+</footer>
+<script src="assets/invite.js"></script>
+</body>
+</html>
